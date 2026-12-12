@@ -21,5 +21,5 @@ __pycache__/
 Thumbs.db
 .env
 
-# Defter ve rapor üretici yardımcı script'ler (yalnızca yerel)
+# Defter ve rapor Ã¼retici yardÄ±mcÄ± script'ler (yalnÄ±zca yerel)
 _araclar/
