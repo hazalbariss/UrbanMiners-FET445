@@ -134,6 +134,33 @@ def best_f1_threshold(y_true, proba) -> tuple[float, float]:
     return float(thr[i]), float(f1[i])
 
 
+MODELS_DIR = ROOT / "models"
+CV_RESULTS_FILE = ROOT / "reports" / "cv_sonuclari.csv"
+
+
+def save_oof(name: str, proba, index=None) -> Path:
+    """Out-of-fold olasılıklarını models/oof_<name>.parquet olarak kaydeder."""
+    MODELS_DIR.mkdir(parents=True, exist_ok=True)
+    path = MODELS_DIR / f"oof_{name}.parquet"
+    pd.DataFrame({"proba": np.asarray(proba)}, index=index).to_parquet(path)
+    return path
+
+
+def record_cv(name: str, metrics: dict, params: dict | None = None) -> pd.DataFrame:
+    """Modelin çapraz doğrulama sonucunu reports/cv_sonuclari.csv'ye yazar (aynı ad güncellenir)."""
+    row = {"model": name, **{k: round(float(v), 4) for k, v in metrics.items()},
+           "parametreler": "" if not params else str(params)}
+    if CV_RESULTS_FILE.exists():
+        table = pd.read_csv(CV_RESULTS_FILE, encoding="utf-8-sig")
+        table = table[table["model"] != name]
+        table = pd.concat([table, pd.DataFrame([row])], ignore_index=True)
+    else:
+        table = pd.DataFrame([row])
+    CV_RESULTS_FILE.parent.mkdir(parents=True, exist_ok=True)
+    table.to_csv(CV_RESULTS_FILE, index=False, encoding="utf-8-sig")
+    return table
+
+
 def evaluate(y_true, proba, threshold: float = 0.5) -> dict[str, float]:
     pred = (np.asarray(proba) >= threshold).astype(int)
     return {
