@@ -1,0 +1,22 @@
+# Sanal ortam
+.venv/
+
+# Veri (büyük dosyalar repoya girmez; scriptle yeniden üretilir)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Eğitilmiş modeller
+models/*
+!models/.gitkeep
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Sistem
+.DS_Store
+Thumbs.db
+.env
