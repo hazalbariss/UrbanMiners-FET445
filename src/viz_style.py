@@ -29,7 +29,7 @@ def apply() -> None:
         "axes.labelcolor": TEXT_2,
         "axes.titlecolor": TEXT,
         "axes.titlesize": 12,
-        "axes.titleweight": "semibold",
+        "axes.titleweight": "bold",
         "axes.titlelocation": "left",
         "axes.labelsize": 10,
         "axes.spines.top": False,

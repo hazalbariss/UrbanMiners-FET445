@@ -63,7 +63,7 @@ def clean(df: pd.DataFrame) -> pd.DataFrame:
     for c in ["latitude", "longitude", "x_coordinate_state_plane", "y_coordinate_state_plane"]:
         df[c] = pd.to_numeric(df[c], errors="coerce")
 
-    obj_cols = df.select_dtypes("object").columns
+    obj_cols = df.select_dtypes(include=["object", "str"]).columns
     df[obj_cols] = df[obj_cols].replace(PLACEHOLDERS, np.nan)
 
     # Posta kodu: yalnızca 5 haneli geçerli kodlar tutulur.
@@ -91,7 +91,7 @@ def add_time_features(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
     cd = df["created_date"]
     df["saat"] = cd.dt.hour
-    df["haftanin_gunu"] = cd.dt.dayofweek  # 0 = Pazartesi
+    df["haftanin_gunu"] = cd.dt.day_of_week  # 0 = Pazartesi
     df["ay"] = cd.dt.month
     df["hafta_sonu"] = (df["haftanin_gunu"] >= 5).astype(int)
     # Mesai: hafta içi 09:00–16:59
