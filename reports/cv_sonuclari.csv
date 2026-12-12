@@ -3,5 +3,6 @@
 "Lojistik regresyon (balanced, ayarlı)",0.7804,0.9582,0.7558,0.6659,0.8738,0.7427,"{'clf__alpha': np.float64(0.7459343285726545), 'pre__cat__onehot__min_frequency': 10}"
 Random Forest (ayarlı),0.8137,0.964,0.7642,0.6779,0.8757,0.3884,"{'clf__min_samples_leaf': 1, 'clf__max_features': 'sqrt', 'clf__max_depth': 16, 'clf__class_weight': None, 'clf__n_estimators': 300}"
 HistGradientBoosting (ayarlı),0.8187,0.9652,0.769,0.688,0.8716,0.4044,"{'clf__class_weight': None, 'clf__l2_regularization': np.float64(0.06338653441536259), 'clf__learning_rate': np.float64(0.020731503556707363), 'clf__max_features': 0.5, 'clf__max_leaf_nodes': 127, 'clf__min_samples_leaf': 50}"
+Karar ağacı (ayarlı),0.7926,0.9595,0.7565,0.6585,0.8886,0.3455,"{'clf__min_samples_leaf': 200, 'clf__max_features': None, 'clf__max_depth': 16, 'clf__criterion': 'gini', 'clf__class_weight': None}"
 Ensemble: Voting (soft),0.8161,0.9643,0.7644,0.6813,0.8706,0.523,
 Ensemble: Stacking (meta LR),0.8192,0.9653,0.7692,0.6904,0.8683,0.4153,
