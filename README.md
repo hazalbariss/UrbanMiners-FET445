@@ -13,11 +13,11 @@
 |---|---|---|---|---|---|---|
 | Dummy (çoğunluk sınıfı) | 0,160 | 0,500 | 0,000 | 0,000 | 0,000 | 0,50 |
 | Basit lojistik regresyon | 0,786 | 0,958 | 0,739 | 0,691 | 0,793 | 0,50 |
-| Lojistik regresyon (balanced, ayarlı) | 0,787 | 0,959 | 0,756 | 0,667 | 0,874 | 0,74 |
+| Lojistik regresyon (balanced, ayarlı) | 0,787 | 0,959 | 0,756 | 0,667 | 0,873 | 0,74 |
 | Random Forest | 0,820 | 0,965 | 0,768 | 0,681 | 0,880 | 0,39 |
 | HistGradientBoosting | 0,827 | 0,967 | 0,773 | 0,692 | 0,876 | 0,40 |
 | Ensemble: soft Voting | 0,823 | 0,966 | 0,766 | 0,683 | 0,873 | 0,52 |
-| **Ensemble: Stacking** | **0,828** | **0,967** | **0,774** | 0,695 | 0,874 | 0,42 |
+| **Ensemble: Stacking** | **0,828** | **0,967** | **0,774** | 0,695 | 0,873 | 0,42 |
 
 Başarı ölçütünün tüm maddeleri karşılandı. Karar eşikleri yalnızca eğitim kümesindeki out-of-fold tahminlerden seçildi; test kümesi en sonda bir kez kullanıldı.
 Zamansal kayma kontrolünde (Ocak–Ekim'de eğit, Kasım–Aralık'ta test et) HistGradientBoosting'in PR-AUC'si 0,827'den 0,773'e düşüyor.
