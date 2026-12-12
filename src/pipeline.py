@@ -4,14 +4,17 @@ Tüm veriden öğrenilen adımlar (eksik doldurma, kodlama, ölçekleme) burada
 Pipeline içinde tanımlanır; böylece çapraz doğrulamada her katta yalnızca o
 katın eğitim verisinden öğrenilir ve test kümesine bilgi sızmaz.
 
-İki ön işleme türü vardır:
+Üç ön işleme türü vardır:
   * "linear": lojistik regresyon için. Sayısallar medyanla doldurulup
     StandardScaler ile ölçeklenir; tüm kategorikler "Bilinmiyor" ile doldurulup
     one-hot kodlanır (nadir kategoriler min_frequency ile "infrequent" altında
     birleşir). Seyrek (sparse) çıktı verir.
-  * "tree": Random Forest ve HistGradientBoosting için. Sayısallar medyanla
-    doldurulur (ölçekleme yok); düşük kardinaliteli kategorikler one-hot,
-    yüksek kardinaliteli olanlar TargetEncoder ile kodlanır. Yoğun (dense) çıktı.
+  * "tree": Random Forest için. Sayısallar medyanla doldurulur (ölçekleme yok);
+    düşük kardinaliteli kategorikler one-hot, yüksek kardinaliteli olanlar
+    TargetEncoder ile kodlanır. Yoğun (dense) çıktı.
+  * "hgb": HistGradientBoosting için. Sayısal eksikler doldurulmaz (model NaN'ı
+    doğrudan işler); düşük kardinaliteli kategorikler OrdinalEncoder ile doğal
+    kategorik öznitelik olarak verilir; yüksek kardinaliteliler TargetEncoder.
 """
 
 from __future__ import annotations
@@ -26,7 +29,7 @@ from sklearn.metrics import (average_precision_score, f1_score, precision_recall
                              precision_score, recall_score, roc_auc_score)
 from sklearn.model_selection import StratifiedKFold, train_test_split
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder, StandardScaler, TargetEncoder
+from sklearn.preprocessing import OneHotEncoder, OrdinalEncoder, StandardScaler, TargetEncoder
 
 from features import (BINARY_FEATURES, CATEGORICAL_FEATURES, FEATURES, HIGH_CARD_FEATURES,
                       LOW_CARD_FEATURES, NUMERIC_FEATURES, TARGET, build_dataset)
@@ -79,7 +82,28 @@ def make_preprocessor(kind: str = "linear") -> ColumnTransformer:
         ]
         return ColumnTransformer(transformers, sparse_threshold=0.0)
 
-    raise ValueError(f"Bilinmeyen tür: {kind!r} ('linear' veya 'tree')")
+    if kind == "hgb":
+        # Eksik sayısal değerler doldurulmaz: HistGradientBoosting NaN'ı doğrudan işler.
+        # Düşük kardinaliteli kategorikler tamsayıya çevrilir ve modele doğal kategorik
+        # olarak verilir (HGB_CATEGORICAL_MASK); eksik/bilinmeyen değer NaN kalır.
+        low = OrdinalEncoder(handle_unknown="use_encoded_value", unknown_value=np.nan,
+                             encoded_missing_value=np.nan)
+        high = Pipeline([("impute", _cat_imputer()),
+                         ("target", TargetEncoder(target_type="binary", cv=cv_splitter()))])
+        transformers = [
+            ("num", "passthrough", NUMERIC_FEATURES),
+            ("bin", "passthrough", BINARY_FEATURES),
+            ("low", low, LOW_CARD_FEATURES),
+            ("high", high, HIGH_CARD_FEATURES),
+        ]
+        return ColumnTransformer(transformers, sparse_threshold=0.0)
+
+    raise ValueError(f"Bilinmeyen tür: {kind!r} ('linear', 'tree' veya 'hgb')")
+
+
+# make_preprocessor("hgb") çıktısında doğal kategorik sütunların konumu
+HGB_CATEGORICAL_MASK = ([False] * (len(NUMERIC_FEATURES) + len(BINARY_FEATURES))
+                        + [True] * len(LOW_CARD_FEATURES) + [False] * len(HIGH_CARD_FEATURES))
 
 
 # --------------------------------------------------------------------------- #

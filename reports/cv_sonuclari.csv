@@ -2,3 +2,4 @@
 "Lojistik regresyon (basit, eşik 0,5)",0.7766,0.9568,0.733,0.686,0.7869,0.5,
 "Lojistik regresyon (balanced, ayarlı)",0.7804,0.9582,0.7558,0.6659,0.8738,0.7427,"{'clf__alpha': np.float64(0.7459343285726545), 'pre__cat__onehot__min_frequency': 10}"
 Random Forest (ayarlı),0.8137,0.964,0.7642,0.6779,0.8757,0.3884,"{'clf__min_samples_leaf': 1, 'clf__max_features': 'sqrt', 'clf__max_depth': 16, 'clf__class_weight': None, 'clf__n_estimators': 300}"
+HistGradientBoosting (ayarlı),0.8187,0.9652,0.769,0.688,0.8716,0.4044,"{'clf__class_weight': None, 'clf__l2_regularization': np.float64(0.06338653441536259), 'clf__learning_rate': np.float64(0.020731503556707363), 'clf__max_features': 0.5, 'clf__max_leaf_nodes': 127, 'clf__min_samples_leaf': 50}"
