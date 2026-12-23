@@ -20,7 +20,7 @@
 ## Sonuçlar
 
 Çapraz doğrulama: eğitim kümesinde 5 katlı `StratifiedKFold`, tüm modeller için aynı katlar (ortalama ± standart sapma).
-Test: 79.980 kayıt, en sonda bir kez kullanıldı. Eşikler eğitim kümesindeki out-of-fold tahminlerde F1'e göre seçildi.
+Test: 79.980 kayıt; model, hiperparametre veya eşik seçiminde kullanılmadı. İlk test değerlendirmesinden sonra karşılaştırmaya karar ağacı eklendi ve ek bir öznitelik denemesi (kurum iş yükü) de testte ölçüldü; bu deneme final modele alınmadı. Eşikler eğitim kümesindeki out-of-fold tahminlerde F1'e göre seçildi.
 
 | Model | ÇD PR-AUC | ÇD F1 | Test PR-AUC | Test ROC-AUC | Test F1 | Test precision | Test recall |
 |---|---|---|---|---|---|---|---|
@@ -70,7 +70,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe src\make_sample.py
 ```
 
-Ardından `notebooks/` altındaki notebook'ları 1'den 7'ye sırayla çalıştırın. 2 numara eğitim/test ayırımını kaydeder; 3–6 modelleri ve OOF tahminlerini `models/` altına yazar; 7 numara ensemble'ı kurar ve test kümesini tek kez değerlendirir. Ortam: Python 3.12, sürümler `requirements.txt`'te sabit, tüm rastgele işlemlerde `random_state=42`. Veri her gün güncellendiği için farklı bir tarihte indirilen veriyle sayılar küçük farklar gösterebilir.
+Ardından `notebooks/` altındaki notebook'ları 1'den 7'ye sırayla çalıştırın. 2 numara eğitim/test ayırımını kaydeder; 3–6 modelleri ve OOF tahminlerini `models/` altına yazar; 7 numara ensemble'ı kurar ve modelleri test kümesinde değerlendirir. Ortam: Python 3.12, sürümler `requirements.txt`'te sabit, tüm rastgele işlemlerde `random_state=42`. Veri her gün güncellendiği için farklı bir tarihte indirilen veriyle sayılar küçük farklar gösterebilir.
 
 ## Veri sözlüğü (modelde kullanılan öznitelikler)
 
