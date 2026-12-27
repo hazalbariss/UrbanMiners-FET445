@@ -9,6 +9,7 @@
 - **Başarı ölçütü:** Test kümesinde PR-AUC ≥ 0,45; pozitif sınıf F1'i çoğunluk sınıfı modelinden ve basit lojistik regresyondan yüksek
 - **Rapor:** [HazalBaris_23040101040_UrbanMiners_FET445_ProjectReport](reports/HazalBaris_23040101040_UrbanMiners_FET445_ProjectReport.docx) (PDF: `…_ProjectReport.pdf`)
 - **Proje önerisi:** [HazalBaris_23040101040_UrbanMiners_FET445_ProjectOutline.pdf](reports/HazalBaris_23040101040_UrbanMiners_FET445_ProjectOutline.pdf)
+- **PowerPoint sunumu:** [HazalBaris_23040101040_UrbanMiners_FET445_Presentation.pptx](reports/HazalBaris_23040101040_UrbanMiners_FET445_Presentation.pptx)
 - **Sunum videosu:** [YouTube](https://youtu.be/Pd7uxgl8p0k) · [HazalBaris_23040101040_UrbanMiners_FET445_Presentation.mp4](reports/HazalBaris_23040101040_UrbanMiners_FET445_Presentation.mp4)
 
 ## Ekip
