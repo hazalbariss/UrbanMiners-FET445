@@ -7,7 +7,7 @@
 - **Veri seti:** [NYC 311 Service Requests from 2020 to Present](https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9) — 2025'te açılmış 3.655.759 talepten kapanmış olanlar (3.601.555) arasından `random_state=42` ile 400.000 kayıtlık örneklem (indirme tarihi: 12.12.2026)
 - **Depodaki veri dosyası:** [data/processed/sample_400k.parquet](data/processed/sample_400k.parquet) (400.000 satır, 44 sütun, 49 MB); projede kullanılan örneklemin kendisidir
 - **Başarı ölçütü:** Test kümesinde PR-AUC ≥ 0,45; pozitif sınıf F1'i çoğunluk sınıfı modelinden ve basit lojistik regresyondan yüksek
-- **Rapor:** [HazalBaris_23040101040_UrbanMiners_FET445_ProjectReport](reports/HazalBaris_23040101040_UrbanMiners_FET445_ProjectReport.docx) (PDF: `…_ProjectReport.pdf`)
+- **Rapor:** [HazalBaris_23040101040_UrbanMiners_FET445_ProjectReport.pdf](reports/HazalBaris_23040101040_UrbanMiners_FET445_ProjectReport.pdf) ([Word sürümü](reports/HazalBaris_23040101040_UrbanMiners_FET445_ProjectReport.docx))
 - **Proje önerisi:** [HazalBaris_23040101040_UrbanMiners_FET445_ProjectOutline.pdf](reports/HazalBaris_23040101040_UrbanMiners_FET445_ProjectOutline.pdf)
 - **PowerPoint sunumu:** [HazalBaris_23040101040_UrbanMiners_FET445_Presentation.pptx](reports/HazalBaris_23040101040_UrbanMiners_FET445_Presentation.pptx)
 - **Sunum videosu:** [YouTube](https://youtu.be/Pd7uxgl8p0k) · [HazalBaris_23040101040_UrbanMiners_FET445_Presentation.mp4](reports/HazalBaris_23040101040_UrbanMiners_FET445_Presentation.mp4)
