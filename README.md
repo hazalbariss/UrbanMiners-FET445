@@ -5,10 +5,11 @@
 - **Rota:** İkili sınıflandırma
 - **Hedef:** `gec_cozum` = 1 eğer `closed_date − created_date > 7 gün`, aksi hâlde 0 (örneklemde pozitif oran %15,96)
 - **Veri seti:** [NYC 311 Service Requests from 2020 to Present](https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9) — 2025'te açılmış 3.655.759 talepten kapanmış olanlar (3.601.555) arasından `random_state=42` ile 400.000 kayıtlık örneklem (indirme tarihi: 12.12.2026)
+- **Depodaki veri dosyası:** [data/processed/sample_400k.parquet](data/processed/sample_400k.parquet) (400.000 satır, 44 sütun, 49 MB); projede kullanılan örneklemin kendisidir
 - **Başarı ölçütü:** Test kümesinde PR-AUC ≥ 0,45; pozitif sınıf F1'i çoğunluk sınıfı modelinden ve basit lojistik regresyondan yüksek
 - **Rapor:** [HazalBaris_23040101040_UrbanMiners_FET445_ProjectReport](reports/HazalBaris_23040101040_UrbanMiners_FET445_ProjectReport.docx) (PDF: `…_ProjectReport.pdf`)
 - **Proje önerisi:** [HazalBaris_23040101040_UrbanMiners_FET445_ProjectOutline.pdf](reports/HazalBaris_23040101040_UrbanMiners_FET445_ProjectOutline.pdf)
-- **Sunum videosu:** YouTube bağlantısı ve `…_Presentation.mp4` yüklendikten sonra eklenecek
+- **Sunum videosu:** [YouTube](https://youtu.be/Pd7uxgl8p0k) · [HazalBaris_23040101040_UrbanMiners_FET445_Presentation.mp4](reports/HazalBaris_23040101040_UrbanMiners_FET445_Presentation.mp4)
 
 ## Ekip
 
@@ -54,7 +55,7 @@ Numara sırasıyla çalıştırılır; her notebook'u adındaki ekip üyesi haz�
 
 ```
 data/raw/          ham indirilen veri (repoda yok; src/download_data.py ile üretilir)
-data/processed/    400 bin satırlık örneklem ve train/test (repoda yok; src/make_sample.py ve 2 numaralı notebook ile üretilir)
+data/processed/    400 bin satırlık örneklem (sample_400k.parquet, repoda); train/test 2 numaralı notebook ile üretilir
 notebooks/         1–7 numaralı notebook'lar (çıktıları içinde kayıtlı)
 src/               indirme, örneklem, öznitelik, pipeline ve grafik stili kodu
 reports/           rapor, proje önerisi, sonuç tabloları (*.csv) ve figures/ altındaki grafikler
@@ -69,6 +70,8 @@ python -m venv .venv
 .\.venv\Scripts\python.exe src\download_data.py
 .\.venv\Scripts\python.exe src\make_sample.py
 ```
+
+Örneklem depoda hazır olduğu için `download_data.py` ve `make_sample.py` adımları isteğe bağlıdır. Yalnızca ham veriyi yeniden indirmek isterseniz çalıştırın; `make_sample.py` depodaki örneklemin üzerine yazar.
 
 Ardından `notebooks/` altındaki notebook'ları 1'den 7'ye sırayla çalıştırın. 2 numara eğitim/test ayırımını kaydeder; 3–6 modelleri ve OOF tahminlerini `models/` altına yazar; 7 numara ensemble'ı kurar ve modelleri test kümesinde değerlendirir. Ortam: Python 3.12, sürümler `requirements.txt`'te sabit, tüm rastgele işlemlerde `random_state=42`. Veri her gün güncellendiği için farklı bir tarihte indirilen veriyle sayılar küçük farklar gösterebilir.
 

@@ -6,6 +6,7 @@ data/raw/*
 data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
+!data/processed/sample_400k.parquet
 
 # Eğitilmiş modeller
 models/*
